@@ -54,7 +54,7 @@ const dishMap=new Map();for(const p of packages)for(const n of p.items){if(!dish
 const dishes=[...dishMap.values()].sort((a,b)=>a.name.localeCompare(b.name,'id'));
 let filter='all',view='packages';
 function matchKind(k){return filter==='all'||filter===k}
-function showStatus(k){return k==='non'?'<span class="tag non">Non-Halal</span>':'<span class="tag" title="Klasifikasi tugas, bukan sertifikasi halal">Halal (asumsi)</span>'}
+function showStatus(k){return k==='non'?'<span class="tag non">Non-Halal</span>':'<span class="tag">Halal </span>'}
 function renderMenu(){
  let term=$('search').value.trim().toLowerCase(),items=view==='packages'?packages.filter(p=>matchKind(packageKind(p))&&('paket '+p.id+' '+p.items.join(' ')).toLowerCase().includes(term)):dishes.filter(d=>matchKind(d.kind)&&d.name.toLowerCase().includes(term));
  $('menu-count').textContent=items.length+(view==='packages'?' paket':' hidangan')+' ditemukan';
